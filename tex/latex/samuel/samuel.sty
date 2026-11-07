@@ -1,0 +1,273 @@
+% Enables modern LaTeX compatibility.
+\NeedsTeXFormat{LaTeX2e}
+
+% Name, date and version of the package.
+\ProvidesPackage{samuel}[2026/10/30 Samuel's personal LaTeX configs]
+
+% Specify how big is going to be the paper margins.
+\RequirePackage[a4paper, margin=2.0cm]{geometry}
+
+%%% Packages
+
+% mathtools: Extends amsmath with additional mathematical tools.
+\RequirePackage{mathtools}
+
+% amssymb: Provides additional mathematical symbols.
+\RequirePackage{amssymb}
+
+% amsthm: Provides theorem-like environments and proof support.
+\RequirePackage{amsthm}
+
+% fontspec: Enables the use of system fonts with LuaLaTeX and XeLaTeX.
+\RequirePackage{fontspec}
+
+% Portable sans-serif typography matching the site's visual direction.
+\setsansfont{Latin Modern Sans}
+\renewcommand{\familydefault}{\rmdefault}
+% Keep the document title sans-serif while body text uses LaTeX's default.
+\AddToHook{cmd/maketitle/before}{\begingroup\sffamily}
+\AddToHook{cmd/maketitle/after}{\endgroup}
+\linespread{1.15}
+
+% emojinames: Provides commands for inserting emojis by their names.
+\RequirePackage{emojinames}
+\renewfontfamily\EmojiFont{Twemoji Mozilla}[Renderer=HarfBuzz]
+
+% xcolor: Provides advanced color support and predefined colors.
+\RequirePackage{xcolor}
+% Neutral palette: white paper, dark text and gray surfaces and borders.
+% Legacy color names remain available for existing documents.
+\definecolor{SiteAccent}{gray}{0.15}
+\definecolor{SiteAccentText}{gray}{0.15}
+\definecolor{SiteText}{gray}{0.10}
+\definecolor{SiteMuted}{gray}{0.40}
+\definecolor{ivory}{gray}{1}
+\definecolor{SiteWash}{gray}{0.96}
+\definecolor{SiteBorder}{gray}{0.80}
+\definecolor{SiteAccentBorder}{gray}{0.65}
+\colorlet{plum}{SiteAccentText}
+\colorlet{aubergine}{SiteText}
+\colorlet{eucalyptos}{SiteAccentBorder}
+\colorlet{softplum}{SiteWash}
+\colorlet{cream}{SiteWash}
+\colorlet{ink}{SiteText}
+\colorlet{sage}{SiteAccent}
+\colorlet{SiteLink}{SiteAccentText}
+\colorlet{myblue}{SiteLink}
+\colorlet{MetadataPlum}{SiteAccentText}
+\colorlet{MetadataWash}{SiteWash}
+\colorlet{MetadataInk}{SiteAccentText}
+
+\AtBeginDocument{\pagecolor{ivory}\color{SiteText}}
+
+% fancyhdr: Customizes headers and footers.
+\RequirePackage{fancyhdr}
+
+\makeatletter
+
+\newcommand{\samuelwebsite}{\href{https://samuelbrandao.vercel.app}{samuelbrandao.vercel.app}}
+
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{SiteMuted}\nouppercase{\@title}}
+\fancyhead[R]{\small\sffamily\color{SiteMuted}\today}
+\fancyfoot[L]{\small\sffamily\color{SiteText} Samuel Brandão}
+\fancyfoot[C]{\small\sffamily\color{SiteMuted}\samuelwebsite}
+\fancyfoot[R]{\small\sffamily\color{SiteMuted}\thepage}
+
+\pagestyle{fancy}
+% Keep the same header and footer on the first page (for example, after \maketitle).
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyhead[L]{\small\sffamily\color{SiteMuted}\nouppercase{\@title}}
+  \fancyhead[R]{\small\sffamily\color{SiteMuted}\today}
+  \fancyfoot[L]{\small\sffamily\color{SiteText} Samuel Brandão}
+  \fancyfoot[C]{\small\sffamily\color{SiteMuted}\samuelwebsite}
+  \fancyfoot[R]{\small\sffamily\color{SiteMuted}\thepage}
+}
+
+\renewcommand{\headrule}{\hbox to\headwidth{\color{SiteBorder}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\setlength{\headheight}{24pt}
+
+% tcolorbox: Provides customizable colored and framed boxes.
+\RequirePackage[most]{tcolorbox}
+
+% enumitem: Customizes lists and enumerations.
+\RequirePackage{enumitem}
+
+% graphicx: Enables the inclusion and manipulation of images.
+\RequirePackage{graphicx}
+
+% hyperref: Adds hyperlinks and PDF metadata.
+\RequirePackage[colorlinks=true, allcolors=SiteLink]{hyperref}
+
+
+% cleveref: Provides intelligent and formatted cross-references.
+\RequirePackage[nameinlink,capitalise]{cleveref}
+
+% pdfpages: Enables the inclusion of entire PDF pages.
+\RequirePackage{pdfpages}
+
+% pgf: Provides the core graphics and drawing system used by TikZ.
+\RequirePackage{pgf}
+
+% tikz: Enables the creation of programmatic vector graphics and diagrams.
+\RequirePackage{tikz}
+\usetikzlibrary{arrows}
+
+%%% Packages
+
+%%% Macros
+
+% \mathbb{C} alias.
+\newcommand{\CC}{\mathbb{C}}
+
+% \mathbb{R} alias.
+\newcommand{\RR}{\mathbb{R}}
+
+% \mathbb{Z} alias.
+\newcommand{\ZZ}{\mathbb{Z}}
+
+% \mathbb{Q} alias.
+\newcommand{\QQ}{\mathbb{Q}}
+
+% \mathbb{N} alias.
+\newcommand{\NN}{\mathbb{N}}
+
+% \sum_{\text{cyc}} alias.
+\newcommand{\cyc}{\sum_{\text{cyc}}}
+
+% \sum_{\text{sym}} alias.
+\newcommand{\sym}{\sum_{\text{sym}}}
+
+% \prod_{\text{cyc}} alias.
+\newcommand{\prodcyc}{\prod_{\text{cyc}}}
+
+% \prod_{\text{sym}} alias.
+\newcommand{\prodsym}{\prod_{\text{sym}}}
+
+% \overline alias.
+\newcommand{\ol}{\overline}
+
+% \frac{1}{2} alias.
+\providecommand{\half}{\frac{1}{2}}
+
+% \measuredangle alias.
+\providecommand{\dang}{\measuredangle}
+
+% ^\circ alias.
+\providecommand{\dg}{^\circ}
+
+% Problem solving status: done.
+\newcommand{\done}{\ensuremath{\checkmark}\quad}
+\newcommand{\link}{\ensuremath{\nearrow}}
+
+% Problem solving status: done, but didn't read de sol yet.
+\newcommand{\doing}{\ensuremath{\triangle}\quad}
+
+%%% Macros
+
+%%% tcolorbox
+
+\tcbset{
+	enhanced,
+	arc=2mm,
+	boxrule=0.5pt,
+	colback=ivory,
+	colframe=SiteBorder,
+	coltext=SiteText,
+	colbacktitle=ivory,
+	before skip=10pt,
+	after skip=10pt,
+	left=3mm,
+	right=3mm,
+	top=2mm,
+	bottom=2mm
+}
+
+\newtcolorbox{idea}[1][]{
+	breakable,
+	colback=cream,
+	colbacktitle=cream,
+	colframe=SiteAccentBorder,
+	boxrule=0.5pt,
+	title={Idea},
+	fonttitle=\bfseries\sffamily,
+	coltitle=SiteAccentText,
+	attach title to upper,
+	after title={\enspace},
+	#1
+}
+
+\newcounter{lemmacount}[section]
+\renewcommand{\thelemmacount}{\thesection.\arabic{lemmacount}}
+\newenvironment{lemma}{\refstepcounter{lemmacount}\begin{tcolorbox}[breakable,colback=ivory,frame hidden,borderline west={1.7pt}{0pt}{plum},title={Lemma \thelemmacount},fonttitle=\bfseries\sffamily,coltitle=plum,arc=2mm]}{\end{tcolorbox}}
+\newenvironment{claim}{\refstepcounter{lemmacount}\begin{tcolorbox}[breakable,colback=ivory,frame hidden,borderline west={1.7pt}{0pt}{plum},title={Claim \thelemmacount},fonttitle=\bfseries\sffamily,coltitle=plum,arc=2mm]}{\end{tcolorbox}}
+\newtcolorbox{obs}[1][]{breakable,colback=ivory,frame hidden,borderline west={1.6pt}{0pt}{sage},title={Observation},fonttitle=\itshape\sffamily,coltitle=ink,#1}
+\newtcolorbox{mot}[1][]{breakable,colback=ivory,frame hidden,borderline west={1.6pt}{0pt}{sage},title={Motivation},fonttitle=\itshape\sffamily,coltitle=ink,#1}
+\theoremstyle{plain}
+\newtcolorbox{prob}[1]{enhanced,breakable,colback=softplum,colbacktitle=softplum,colframe=SiteAccentBorder,arc=3mm,boxrule=0.5pt,title={Problem #1},fonttitle=\bfseries\sffamily\small,coltitle=plum,left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=7pt,after skip=7pt}
+\newenvironment{solution}{\par\noindent\textcolor{plum}{\textbf{Solution.}}\enspace}{\par}
+
+\newcommand{\MetadataChip}[1]{%
+  \tcbox[
+    on line,
+    colback=MetadataWash,
+    colframe=MetadataWash,
+    boxrule=0pt,
+    arc=2mm,
+    left=5pt,
+    right=5pt,
+    top=3pt,
+    bottom=3pt
+  ]{\textcolor{MetadataInk}{\scriptsize\ttfamily\mdseries #1}}%
+}
+
+\newcommand{\MetadataScore}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{5pt}%
+  \colorbox{SiteAccent}{\textcolor{white}{\scriptsize\ttfamily\mdseries #1}}%
+  \endgroup
+}
+
+% The full source URL is shown and linked.
+\newcommand{\ProblemTopMetadata}{%
+  \par\smallskip
+  \begin{tcolorbox}[
+    colback=MetadataWash,
+    colframe=MetadataWash,
+    boxrule=0pt,
+    arc=2.5mm,
+    left=7pt,
+    right=7pt,
+    top=6pt,
+    bottom=6pt,
+    before skip=0pt,
+    after skip=0pt
+  ]
+    \noindent\scriptsize
+    {\link\ \href{\ProblemAoPSURL}{\color{SiteLink}\underline{\nolinkurl{\ProblemAoPSURL}}}}\hfill
+    {\color{MetadataInk}\scriptsize\ttfamily\mdseries\ProblemID}\hspace{0.4em}%
+    \MetadataChip{\ProblemLanguage}\hspace{0.4em}%
+    \ifdefined\ProblemCountry
+      \MetadataChip{\ProblemCountry}\hspace{0.4em}%
+    \fi
+    \MetadataChip{\ProblemArea}\hspace{0.4em}%
+    \MetadataChip{\ProblemTopics}\par
+  \end{tcolorbox}
+  \vspace{-0.4em}
+}
+
+% Call last, after all solutions and figures: place metadata at the page bottom.
+\newcommand{\ProblemBottomMetadata}{%
+  \par\vspace*{\fill}
+  \noindent\begin{minipage}{\linewidth}
+    \raggedleft
+    \MetadataChip{\ProblemTechniques}\hspace{0.4em}%
+    \MetadataScore{\ProblemMOHS}%
+  \end{minipage}\par
+}
+
+%%% tcolorbox
