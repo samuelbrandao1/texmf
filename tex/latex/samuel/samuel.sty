@@ -36,27 +36,13 @@
 % xcolor: Provides advanced color support and predefined colors.
 \RequirePackage{xcolor}
 % Neutral palette: white paper, dark text and gray surfaces and borders.
-% Legacy color names remain available for existing documents.
 \definecolor{SiteAccent}{gray}{0.15}
-\definecolor{SiteAccentText}{gray}{0.15}
 \definecolor{SiteText}{gray}{0.10}
 \definecolor{SiteMuted}{gray}{0.40}
 \definecolor{ivory}{gray}{1}
 \definecolor{SiteWash}{gray}{0.96}
 \definecolor{SiteBorder}{gray}{0.80}
 \definecolor{SiteAccentBorder}{gray}{0.65}
-\colorlet{plum}{SiteAccentText}
-\colorlet{aubergine}{SiteText}
-\colorlet{eucalyptos}{SiteAccentBorder}
-\colorlet{softplum}{SiteWash}
-\colorlet{cream}{SiteWash}
-\colorlet{ink}{SiteText}
-\colorlet{sage}{SiteAccent}
-\colorlet{SiteLink}{SiteAccentText}
-\colorlet{myblue}{SiteLink}
-\colorlet{MetadataPlum}{SiteAccentText}
-\colorlet{MetadataWash}{SiteWash}
-\colorlet{MetadataInk}{SiteAccentText}
 
 \AtBeginDocument{\pagecolor{ivory}\color{SiteText}}
 
@@ -65,10 +51,16 @@
 
 \makeatletter
 
+% Preserve the title: standard classes clear \@title inside \maketitle.
+\newcommand{\samuelheadertitle}{\@title}
+\AddToHook{cmd/maketitle/before}{%
+  \global\let\samuelheadertitle\@title
+}
+
 \newcommand{\samuelwebsite}{\href{https://samuelbrandao.vercel.app}{samuelbrandao.vercel.app}}
 
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\color{SiteMuted}\nouppercase{\@title}}
+\fancyhead[L]{\small\sffamily\color{SiteMuted}\nouppercase{\samuelheadertitle}}
 \fancyhead[R]{\small\sffamily\color{SiteMuted}\today}
 \fancyfoot[L]{\small\sffamily\color{SiteText} Samuel Brandão}
 \fancyfoot[C]{\small\sffamily\color{SiteMuted}\samuelwebsite}
@@ -78,7 +70,7 @@
 % Keep the same header and footer on the first page (for example, after \maketitle).
 \fancypagestyle{plain}{%
   \fancyhf{}
-  \fancyhead[L]{\small\sffamily\color{SiteMuted}\nouppercase{\@title}}
+  \fancyhead[L]{\small\sffamily\color{SiteMuted}\nouppercase{\samuelheadertitle}}
   \fancyhead[R]{\small\sffamily\color{SiteMuted}\today}
   \fancyfoot[L]{\small\sffamily\color{SiteText} Samuel Brandão}
   \fancyfoot[C]{\small\sffamily\color{SiteMuted}\samuelwebsite}
@@ -101,7 +93,7 @@
 \RequirePackage{graphicx}
 
 % hyperref: Adds hyperlinks and PDF metadata.
-\RequirePackage[colorlinks=true, allcolors=SiteLink]{hyperref}
+\RequirePackage[colorlinks=true, allcolors=SiteAccent]{hyperref}
 
 
 % cleveref: Provides intelligent and formatted cross-references.
@@ -121,20 +113,33 @@
 
 %%% Macros
 
-% \mathbb{C} alias.
+% Blackboard-bold shortcuts for every uppercase letter.
+\renewcommand{\AA}{\mathbb{A}}
+\newcommand{\BB}{\mathbb{B}}
 \newcommand{\CC}{\mathbb{C}}
-
-% \mathbb{R} alias.
-\newcommand{\RR}{\mathbb{R}}
-
-% \mathbb{Z} alias.
-\newcommand{\ZZ}{\mathbb{Z}}
-
-% \mathbb{Q} alias.
-\newcommand{\QQ}{\mathbb{Q}}
-
-% \mathbb{N} alias.
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\II}{\mathbb{I}}
+\newcommand{\JJ}{\mathbb{J}}
+\newcommand{\KK}{\mathbb{K}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\MM}{\mathbb{M}}
 \newcommand{\NN}{\mathbb{N}}
+\newcommand{\OO}{\mathbb{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\renewcommand{\SS}{\mathbb{S}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\UU}{\mathbb{U}}
+\newcommand{\VV}{\mathbb{V}}
+\newcommand{\WW}{\mathbb{W}}
+\newcommand{\XX}{\mathbb{X}}
+\newcommand{\YY}{\mathbb{Y}}
+\newcommand{\ZZ}{\mathbb{Z}}
 
 % \sum_{\text{cyc}} alias.
 \newcommand{\cyc}{\sum_{\text{cyc}}}
@@ -161,11 +166,12 @@
 \providecommand{\dg}{^\circ}
 
 % Problem solving status: done.
-\newcommand{\done}{\ensuremath{\checkmark}\quad}
-\newcommand{\link}{\ensuremath{\nearrow}}
+\newcommand{\done}{\emoji{status-ok1}\quad}
 
 % Problem solving status: done, but didn't read de sol yet.
-\newcommand{\doing}{\ensuremath{\triangle}\quad}
+\newcommand{\doing}{\emoji{status-warn1}\quad}
+
+\newcommand{\link}{\ensuremath{\nearrow}}
 
 %%% Macros
 
@@ -187,42 +193,28 @@
 	bottom=2mm
 }
 
-\newtcolorbox{idea}[1][]{
-	breakable,
-	colback=cream,
-	colbacktitle=cream,
-	colframe=SiteAccentBorder,
-	boxrule=0.5pt,
-	title={Idea},
-	fonttitle=\bfseries\sffamily,
-	coltitle=SiteAccentText,
-	attach title to upper,
-	after title={\enspace},
-	#1
-}
-
 \newcounter{lemmacount}[section]
 \renewcommand{\thelemmacount}{\thesection.\arabic{lemmacount}}
-\newenvironment{lemma}{\refstepcounter{lemmacount}\begin{tcolorbox}[breakable,colback=ivory,frame hidden,borderline west={1.7pt}{0pt}{plum},title={Lemma \thelemmacount},fonttitle=\bfseries\sffamily,coltitle=plum,arc=2mm]}{\end{tcolorbox}}
-\newenvironment{claim}{\refstepcounter{lemmacount}\begin{tcolorbox}[breakable,colback=ivory,frame hidden,borderline west={1.7pt}{0pt}{plum},title={Claim \thelemmacount},fonttitle=\bfseries\sffamily,coltitle=plum,arc=2mm]}{\end{tcolorbox}}
-\newtcolorbox{obs}[1][]{breakable,colback=ivory,frame hidden,borderline west={1.6pt}{0pt}{sage},title={Observation},fonttitle=\itshape\sffamily,coltitle=ink,#1}
-\newtcolorbox{mot}[1][]{breakable,colback=ivory,frame hidden,borderline west={1.6pt}{0pt}{sage},title={Motivation},fonttitle=\itshape\sffamily,coltitle=ink,#1}
+\newenvironment{lemma}{\refstepcounter{lemmacount}\begin{tcolorbox}[breakable,colback=ivory,frame hidden,borderline west={1.7pt}{0pt}{SiteAccent},title={Lemma \thelemmacount},fonttitle=\bfseries\sffamily,coltitle=SiteAccent,arc=2mm]}{\end{tcolorbox}}
+\newenvironment{claim}{\refstepcounter{lemmacount}\begin{tcolorbox}[breakable,colback=ivory,frame hidden,borderline west={1.7pt}{0pt}{SiteAccent},title={Claim \thelemmacount},fonttitle=\bfseries\sffamily,coltitle=SiteAccent,arc=2mm]}{\end{tcolorbox}}
+\newtcolorbox{obs}[1][]{breakable,colback=ivory,frame hidden,borderline west={1.6pt}{0pt}{SiteAccent},title={Observation},fonttitle=\itshape\sffamily,coltitle=SiteText,#1}
+\newtcolorbox{mot}[1][]{breakable,colback=ivory,frame hidden,borderline west={1.6pt}{0pt}{SiteAccent},title={Motivation},fonttitle=\itshape\sffamily,coltitle=SiteText,#1}
 \theoremstyle{plain}
-\newtcolorbox{prob}[1]{enhanced,breakable,colback=softplum,colbacktitle=softplum,colframe=SiteAccentBorder,arc=3mm,boxrule=0.5pt,title={Problem #1},fonttitle=\bfseries\sffamily\small,coltitle=plum,left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=7pt,after skip=7pt}
-\newenvironment{solution}{\par\noindent\textcolor{plum}{\textbf{Solution.}}\enspace}{\par}
+\newtcolorbox{prob}[1]{enhanced,breakable,colback=SiteWash,colbacktitle=SiteWash,colframe=SiteAccentBorder,arc=3mm,boxrule=0.5pt,title={Problem #1},fonttitle=\bfseries\sffamily\small,coltitle=SiteAccent,left=3mm,right=3mm,top=2mm,bottom=2mm,before skip=7pt,after skip=7pt}
+\newenvironment{solution}{\par\noindent\textcolor{SiteAccent}{\textbf{Solution.}}\enspace}{\par}
 
 \newcommand{\MetadataChip}[1]{%
   \tcbox[
     on line,
-    colback=MetadataWash,
-    colframe=MetadataWash,
+    colback=SiteWash,
+    colframe=SiteWash,
     boxrule=0pt,
     arc=2mm,
     left=5pt,
     right=5pt,
     top=3pt,
     bottom=3pt
-  ]{\textcolor{MetadataInk}{\scriptsize\ttfamily\mdseries #1}}%
+  ]{\textcolor{SiteAccent}{\scriptsize\ttfamily\mdseries #1}}%
 }
 
 \newcommand{\MetadataScore}[1]{%
@@ -236,8 +228,8 @@
 \newcommand{\ProblemTopMetadata}{%
   \par\smallskip
   \begin{tcolorbox}[
-    colback=MetadataWash,
-    colframe=MetadataWash,
+    colback=SiteWash,
+    colframe=SiteWash,
     boxrule=0pt,
     arc=2.5mm,
     left=7pt,
@@ -248,8 +240,8 @@
     after skip=0pt
   ]
     \noindent\scriptsize
-    {\link\ \href{\ProblemAoPSURL}{\color{SiteLink}\underline{\nolinkurl{\ProblemAoPSURL}}}}\hfill
-    {\color{MetadataInk}\scriptsize\ttfamily\mdseries\ProblemID}\hspace{0.4em}%
+    {\link\ \href{\ProblemAoPSURL}{\color{SiteAccent}\underline{\nolinkurl{\ProblemAoPSURL}}}}\hfill
+    {\color{SiteAccent}\scriptsize\ttfamily\mdseries\ProblemID}\hspace{0.4em}%
     \MetadataChip{\ProblemLanguage}\hspace{0.4em}%
     \ifdefined\ProblemCountry
       \MetadataChip{\ProblemCountry}\hspace{0.4em}%
